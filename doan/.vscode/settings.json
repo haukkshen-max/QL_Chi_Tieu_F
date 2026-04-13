@@ -1,0 +1,12 @@
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\Users\\Haupc\\.jdk\\jdk-21.0.8(1)",
+            "default": true
+        }
+    ],
+    "java.project.sourcePaths": ["src/main/java"],
+    "java.project.outputPath": "target/classes",
+    "java.home": "C:\\Users\\Haupc\\.jdk\\jdk-21.0.8(1)"
+}
