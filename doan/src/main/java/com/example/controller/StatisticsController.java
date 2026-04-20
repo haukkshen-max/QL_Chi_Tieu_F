@@ -174,10 +174,9 @@ public class StatisticsController {
             lblEmpty.setStyle("-fx-font-size: 14px; -fx-text-fill: #999;");
             chartBox.getChildren().add(lblEmpty);
         } else {
-            double maxChi = chiTheoDanhMuc.values().stream().max(Double::compare).orElse(1.0);
             for (Map.Entry<String, Double> entry : chiTheoDanhMuc.entrySet()) {
                 chartBox.getChildren().add(buildBarRow(
-                    entry.getKey(), entry.getValue(), maxChi, tongChi, "#e67e22"));
+                    entry.getKey(), entry.getValue(), tongChi, "#e67e22"));
             }
         }
 
@@ -189,15 +188,14 @@ public class StatisticsController {
             lblEmpty2.setStyle("-fx-font-size: 14px; -fx-text-fill: #999;");
             chartThuBox.getChildren().add(lblEmpty2);
         } else {
-            double maxThu = thuTheoDanhMuc.values().stream().max(Double::compare).orElse(1.0);
             for (Map.Entry<String, Double> entry : thuTheoDanhMuc.entrySet()) {
                 chartThuBox.getChildren().add(buildBarRow(
-                    entry.getKey(), entry.getValue(), maxThu, tongThu, "#27ae60"));
+                    entry.getKey(), entry.getValue(), tongThu, "#27ae60"));
             }
         }
     }
 
-    private HBox buildBarRow(String label, double value, double max, double total, String color) {
+    private HBox buildBarRow(String label, double value, double total, String color) {
         HBox barBox = new HBox(10);
         barBox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
 
@@ -205,7 +203,9 @@ public class StatisticsController {
         lblDM.setPrefWidth(130);
         lblDM.setStyle("-fx-font-weight: bold;");
 
-        ProgressBar bar = new ProgressBar(max > 0 ? value / max : 0);
+        double progress = total > 0 ? (value / total) : 0;
+        progress = Math.max(0, Math.min(1, progress));
+        ProgressBar bar = new ProgressBar(progress);
         bar.setPrefWidth(300);
         bar.setStyle("-fx-accent: " + color + ";");
 
